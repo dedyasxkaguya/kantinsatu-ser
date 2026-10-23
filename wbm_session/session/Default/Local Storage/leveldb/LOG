@@ -1,0 +1,6 @@
+2026/10/23-09:12:31.412 4383 Reusing MANIFEST /media/dedyas/New Volume/PPLG/kantinsatu-ser/wbm_session/session/Default/Local Storage/leveldb/MANIFEST-000001
+2026/10/23-09:12:31.430 4383 Recovering log #6
+2026/10/23-09:12:31.432 4383 Reusing old log /media/dedyas/New Volume/PPLG/kantinsatu-ser/wbm_session/session/Default/Local Storage/leveldb/000006.log 
+2026/10/23-09:58:35.304 4385 Level-0 table #10: started
+2026/10/23-09:58:35.311 4385 Level-0 table #10: 12504 bytes OK
+2026/10/23-09:58:35.322 4385 Delete type=0 #6
