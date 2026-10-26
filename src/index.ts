@@ -1,7 +1,8 @@
 import express, { type Express, type Request, type Response } from "express";
-import { OrderController } from "./controller/OrderController";
 import { sendOrderMessage, sendWhatsAppMessage } from "./controller/whatsapp";
 import cors from "cors";
+import { MessageController } from "./controller/MessgeController";
+import { ChatController } from "./controller/ChatControler";
 
 const app: Express = express();
 
@@ -27,19 +28,11 @@ app.use(express.urlencoded({ extended: true }));
 
 const port = 8080;
 
+const messageController = new MessageController()
+const chatController = new ChatController()
 
 app.get("/", (req: Request, res: Response) => {
   res.send({ status: true, data: "Hello World, this is temooin Server" });
-});
-
-app.get("/orders", async (req: Request, res: Response) => {
-  try {
-    const data = await OrderController.getAllOrder();
-    res.send({ status: true, data: data });
-  } catch (e) {
-    if (e instanceof Error) res.send({ status: false, data: e.message });
-    else res.send({ status: false, data: "Unknown Error" });
-  }
 });
 
 app.get("/chat", async (req: Request, res: Response) => {
@@ -95,11 +88,21 @@ app.post("/chat/order", async (req: Request, res: Response) => {
   }
 });
 
+
 app.get("/chat/error", async (req: Request, res: Response) => {
   await sendWhatsAppMessage({
     phones: ["6281211005944"],
     message: `https://temooin.vercel.app \n\nHalo Admin!\n\nAPI telah menunjukkan bahwa sistem wa sedang error khususnya di bagian order !!!`,
   });
 });
+
+app.get("/message/seed",(req:Request, res:Response) => messageController.seedChat(req, res))
+app.get("/messages",(req:Request, res:Response) => messageController.getData(req, res))
+
+app.get("/chatroom/seed",(req:Request, res:Response) => chatController.seedData(req, res))
+app.post("/chatroom/findroom",(req:Request, res:Response) => chatController.findData(req, res))
+
+app.post("/chatroom",(req:Request, res:Response) => chatController.storeData(req, res))
+app.get("/chatroom",(req:Request, res:Response) => chatController.getData(req, res))
 
 app.listen(port);
